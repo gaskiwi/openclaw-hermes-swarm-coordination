@@ -1,0 +1,143 @@
+bots_list = list(self.bots.values())
+        for i, bot_i in enumerate(bots_list):
+            for bot_j in bots_list[i+1:]:
+                delta = bot_j.position - bot_i.position
+                distance = np.linalg.norm(delta)
+                if distance < 5.0:
+                    bot_i.exchange_dag(bot_j)
+        
+        # 4. Compute rewards
+        rewards = {}
+        formation_reward = self.compute_formation_reward()
+        energy_penalty = self.compute_energy_penalty(actions_dict)
+        structure_bonus = self.compute_structure_bonus()
+        
+        for bot_id in self.bots.keys():
+            rewards[bot_id] = formation_reward + energy_penalty + structure_bonus
+        
+        # 5. Evaporate DAG every 50 steps
+        if self.timestep % 50 == 0 and self.timestep > 0:
+            for bot in self.bots.values():
+                bot.dag_shard.evaporate(self.timestep, half_life=500)
+        
+        self.timestep += 1
+        
+        # Get observations
+        obs_dict = self.get_observations()
+        
+        # Info
+        info_dict = self.get_metrics()
+        
+        done = False
+        
+        return obs_dict, rewards, done, info_dict
+    
+    def compute_formation_reward(self) -> float:
+        """
+        Compute reward based on formation quality.
+        Return: -mean(|d_ij - target_spacing|) for all pairs within 15.0.
+        """
+        bots_list = list(self.bots.values())
+        distances = []
+        
+        for i, bot_i in enumerate(bots_list):
+            for bot_j in bots_list[i+1:]:
+                delta = bot_j.position - bot_i.position
+                # Account for toroidal wrapping
+                delta[0] = min(abs(delta[0]), self.arena_size - abs(delta[0]))
+                delta[1] = min(abs(delta[1]), self.arena_size - abs(delta[1]))
+                distance = np.linalg.norm(delta)
+                
+                if distance < 15.0:
+                    error = abs(distance - self.target_spacing)
+                    distances.append(error)
+        
+        if distances:
+            return -np.mean(distances) / 10.0  # Scale
+        else:
+            return 0.0
+    
+    def compute_energy_penalty(self, actions_dict: Dict[str, np.ndarray]) -> float:
+        """
+        Compute energy penalty: -0.01 * sum(|action|) for Type A bots.
+        """
+        penalty = 0.0
+        for bot_id, action in actions_dict.items():
+            if bot_id in self.bots and self.bots[bot_id].bot_type == 'A':
+                penalty -= 0.01 * np.sum(np.abs(action))
+        
+        # Normalize by number of bots
+        if self.n_type_a > 0:
+            penalty /= self.n_type_a
+        
+        return penalty
+    
+    def compute_structure_bonus(self) -> float:
+        """
+        Check if >=2 Type B bots are within target_spacing*1.5 of each other
+        AND >=1 Type A within target_spacing of both.
+        Return: +1.0 if True, else 0.0.
+        """
+        type_b_bots = [bot for bot in self.bots.values() if bot.bot_type == 'B']
+        type_a_bots = [bot for bot in self.bots.values() if bot.bot_type == 'A']
+        
+        if len(type_b_bots) < 2 or len(type_a_bots) < 1:
+            return 0.0
+        
+        # Find pairs of Type B bots within target_spacing * 1.5
+        formation_threshold = self.target_spacing * 1.5
+        
+        for i, bot_b1 in enumerate(type_b_bots):
+            for bot_b2 in type_b_bots[i+1:]:
+                delta = bot_b2.position - bot_b1.position
+                delta[0] = min(abs(delta[0]), self.arena_size - abs(delta[0]))
+                delta[1] = min(abs(delta[1]), self.arena_size - abs(delta[1]))
+                distance = np.linalg.norm(delta)
+                
+                if distance < formation_threshold:
+                    # Found a pair of Type B bots close together
+                    # Check if any Type A is close to both
+                    for bot_a in type_a_bots:
+                        dist_a_b1 = np.linalg.norm(bot_a.position - bot_b1.position)
+                        dist_a_b2 = np.linalg.norm(bot_a.position - bot_b2.position)
+                        
+                        if dist_a_b1 < self.target_spacing and dist_a_b2 < self.target_spacing:
+                            return 1.0 / len(type_a_bots)  # Distribute bonus
+        
+        return 0.0
+    
+    def get_metrics(self) -> Dict[str, Any]:
+        """Compute environment metrics."""
+        # Formation error
+        bots_list = list(self.bots.values())
+        distances = []
+        
+        for i, bot_i in enumerate(bots_list):
+            for bot_j in bots_list[i+1:]:
+                delta = bot_j.position - bot_i.position
+                delta[0] = min(abs(delta[0]), self.arena_size - abs(delta[0]))
+                delta[1] = min(abs(delta[1]), self.arena_size - abs(delta[1]))
+                distance = np.linalg.norm(delta)
+                
+                if distance < 15.0:
+                    error = abs(distance - self.target_spacing)
+                    distances.append(error)
+        
+        formation_error = np.mean(distances) if distances else 0.0
+        
+        # DAG coverage: percentage of bots with >5 deposits
+        bots_with_deposits = sum(1 for bot in bots_list if len(bot.dag_shard.deposits) > 5)
+        dag_coverage = bots_with_deposits / len(bots_list) if bots_list else 0.0
+        
+        # Structure detection
+        structure_detected = self.compute_structure_bonus() > 0.0
+        
+        return {
+            'formation_error': formation_error,
+            'dag_coverage': dag_coverage,
+            'structure_detected': structure_detected,
+            'timestep': self.timestep,
+        }
+```
+
+---

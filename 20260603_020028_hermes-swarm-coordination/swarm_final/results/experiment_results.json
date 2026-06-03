@@ -1,0 +1,230 @@
+{
+  "phase1": {
+    "history": [
+      {
+        "step": 0,
+        "total_reward": -4.482103229687,
+        "formation_error": 5.471041208143686,
+        "structure_freq": 1.0,
+        "dag_coverage": 0.931875
+      },
+      {
+        "step": 1,
+        "total_reward": -4.602452881047884,
+        "formation_error": 5.593251873761407,
+        "structure_freq": 1.0,
+        "dag_coverage": 0.931875
+      },
+      {
+        "step": 2,
+        "total_reward": -4.442681197889779,
+        "formation_error": 5.428386991770046,
+        "structure_freq": 1.0,
+        "dag_coverage": 0.93125
+      },
+      {
+        "step": 3,
+        "total_reward": -5.005664504747712,
+        "formation_error": 5.4491626619668025,
+        "structure_freq": 0.46,
+        "dag_coverage": 0.93625
+      },
+      {
+        "step": 4,
+        "total_reward": -4.486828449097409,
+        "formation_error": 5.467737115612564,
+        "structure_freq": 1.0,
+        "dag_coverage": 0.9375
+      },
+      {
+        "step": 5,
+        "total_reward": -4.450712407624701,
+        "formation_error": 5.3117682869124065,
+        "structure_freq": 0.88,
+        "dag_coverage": 0.9375
+      },
+      {
+        "step": 6,
+        "total_reward": -4.338418085877126,
+        "formation_error": 5.320583086492615,
+        "structure_freq": 1.0,
+        "dag_coverage": 0.935
+      },
+      {
+        "step": 7,
+        "total_reward": -4.367823367240046,
+        "formation_error": 5.35078557139802,
+        "structure_freq": 1.0,
+        "dag_coverage": 0.935
+      },
+      {
+        "step": 8,
+        "total_reward": -4.760848230591632,
+        "formation_error": 5.203321617684765,
+        "structure_freq": 0.46,
+        "dag_coverage": 0.935
+      },
+      {
+        "step": 9,
+        "total_reward": -4.463270852471505,
+        "formation_error": 5.285482020149983,
+        "structure_freq": 0.84,
+        "dag_coverage": 0.935
+      }
+    ],
+    "eval": {
+      "total_reward": -4.0639502769621885,
+      "formation_error": 5.045301212047318,
+      "structure_freq": 1.0,
+      "dag_coverage": 0.93375
+    }
+  },
+  "phase2": {
+    "history": [
+      {
+        "step": 0,
+        "total_reward": -4.140506570649503,
+        "formation_error": 5.121134896887708,
+        "structure_freq": 1.0,
+        "dag_coverage": 0.930625
+      },
+      {
+        "step": 1,
+        "total_reward": -4.178876466328322,
+        "formation_error": 5.160500934158311,
+        "structure_freq": 1.0,
+        "dag_coverage": 0.926875
+      },
+      {
+        "step": 2,
+        "total_reward": -4.081649871102977,
+        "formation_error": 5.062693406738386,
+        "structure_freq": 1.0,
+        "dag_coverage": 0.92875
+      },
+      {
+        "step": 3,
+        "total_reward": -4.1518750628423495,
+        "formation_error": 5.132635137542837,
+        "structure_freq": 1.0,
+        "dag_coverage": 0.9265625
+      },
+      {
+        "step": 4,
+        "total_reward": -4.170975069732678,
+        "formation_error": 5.152560236643839,
+        "structure_freq": 1.0,
+        "dag_coverage": 0.9296875
+      }
+    ],
+    "eval": {
+      "total_reward": -4.245206992830383,
+      "formation_error": 5.227038608503109,
+      "structure_freq": 1.0,
+      "dag_coverage": 0.9296875
+    }
+  },
+  "scaling": {
+    "32bots": {
+      "total_reward": -4.0639502769621885,
+      "formation_error": 5.045301212047318,
+      "structure_freq": 1.0,
+      "dag_coverage": 0.93375
+    },
+    "64bots": {
+      "total_reward": -3.9802771060410214,
+      "formation_error": 4.962110007568908,
+      "structure_freq": 1.0,
+      "dag_coverage": 0.924375,
+      "scaling_efficiency": 0.016488848131262057
+    },
+    "128bots": {
+      "total_reward": -4.127645726700006,
+      "formation_error": 5.109656335041858,
+      "structure_freq": 1.0,
+      "dag_coverage": 0.9196875,
+      "scaling_efficiency": -0.012755456865115367
+    }
+  },
+  "byzantine": {
+    "with_verification": {
+      "total_reward": -4.093605348615451,
+      "formation_error": 5.075717362265616,
+      "structure_freq": 1.0,
+      "dag_coverage": 0.946875
+    },
+    "no_verification": {
+      "total_reward": -4.100951383486127,
+      "formation_error": 5.083060959127057,
+      "structure_freq": 1.0,
+      "dag_coverage": 0.9475
+    },
+    "resilience_delta": 0.007343596861440815
+  },
+  "ablations": {
+    "baseline": {
+      "total_reward": -4.463270852471505,
+      "formation_error": 5.285482020149983,
+      "structure_freq": 0.84,
+      "dag_coverage": 0.935
+    },
+    "no_dag": {
+      "total_reward": -4.557714936544691,
+      "formation_error": 5.2211911169761,
+      "structure_freq": 0.68,
+      "dag_coverage": 0.9
+    },
+    "no_signatures": {
+      "total_reward": -4.57224251267556,
+      "formation_error": 5.495286807040942,
+      "structure_freq": 0.94,
+      "dag_coverage": 0.935625
+    },
+    "homogeneous": {
+      "total_reward": -5.270889825272324,
+      "formation_error": 5.255138868447839,
+      "structure_freq": 0.0,
+      "dag_coverage": 0.93625
+    },
+    "no_evaporation": {
+      "total_reward": -4.463270852471505,
+      "formation_error": 5.285482020149983,
+      "structure_freq": 0.84,
+      "dag_coverage": 0.935
+    }
+  },
+  "ratio_sweep": {
+    "4:1": {
+      "n_a": 26,
+      "n_b": 6,
+      "total_reward": -5.070601821445436,
+      "formation_error": 5.074167605037229,
+      "structure_freq": 0.02,
+      "dag_coverage": 0.934375
+    },
+    "3:1": {
+      "n_a": 24,
+      "n_b": 8,
+      "total_reward": -5.044111344947476,
+      "formation_error": 5.087289432037461,
+      "structure_freq": 0.06,
+      "dag_coverage": 0.93375
+    },
+    "2:1": {
+      "n_a": 22,
+      "n_b": 10,
+      "total_reward": -3.9719149631977912,
+      "formation_error": 4.956084738236621,
+      "structure_freq": 1.0,
+      "dag_coverage": 0.938125
+    },
+    "1:1": {
+      "n_a": 16,
+      "n_b": 16,
+      "total_reward": -4.168043286257621,
+      "formation_error": 4.934462475874235,
+      "structure_freq": 0.78,
+      "dag_coverage": 0.935
+    }
+  }
+}
